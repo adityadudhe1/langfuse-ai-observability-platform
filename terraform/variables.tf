@@ -5,7 +5,7 @@ variable "location" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-litellm-inference-platform"
+  default = "rg-langfuse-inference-platform"
 }
 
 variable "openai_account_name" {
@@ -15,12 +15,12 @@ variable "openai_account_name" {
 
 variable "vnet_name" {
   type    = string
-  default = "vnet-litellm"
+  default = "vnet-langfuse"
 }
 
 variable "subnet_name" {
   type    = string
-  default = "snet-litellm"
+  default = "snet-langfuse"
 }
 
 variable "vnet_address_space" {
