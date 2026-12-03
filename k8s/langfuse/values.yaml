@@ -1,0 +1,17 @@
+langfuse:
+  salt: "langfuse-demo-salt"
+
+postgresql:
+  deploy: false
+
+clickhouse:
+  deploy: false
+
+environment:
+  DATABASE_URL: postgresql://langfuse:langfuse123@postgres-postgresql.langfuse.svc.cluster.local:5432/langfuse
+
+  CLICKHOUSE_URL: http://clickhouse.langfuse.svc.cluster.local:8123
+
+  NEXTAUTH_SECRET: langfuse-secret-key
+
+  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "true"
