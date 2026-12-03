@@ -3,7 +3,7 @@ terraform {
     organization = "adityadudhe1"
 
     workspaces {
-      name = "litellm-ai-gateway-platform"
+      name = "langfuse-ai-observability-platform"
     }
   }
 
