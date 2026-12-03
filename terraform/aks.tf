@@ -1,8 +1,8 @@
 resource "azurerm_kubernetes_cluster" "this" {
-  name                = "aks-litellm-platform"
+  name                = "aks-langfuse-platform"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
-  dns_prefix          = "litellm-platform"
+  dns_prefix          = "langfuse-platform"
 
   kubernetes_version = null
 
