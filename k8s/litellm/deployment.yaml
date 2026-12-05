@@ -20,6 +20,15 @@ spec:
         - containerPort: 4000
 
         env:
+        - name: LANGFUSE_HOST
+          value: "http://langfuse-web.langfuse.svc.cluster.local:3000"
+
+        - name: LANGFUSE_PUBLIC_KEY
+          value: "<LANGFUSE_PUBLIC_KEY>"
+
+        - name: LANGFUSE_SECRET_KEY
+          value: "<LANGFUSE_SECRET_KEY>"
+          
         - name: AZURE_API_KEY
           valueFrom:
             secretKeyRef:
