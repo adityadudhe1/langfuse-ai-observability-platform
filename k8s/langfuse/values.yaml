@@ -1,17 +1,28 @@
 langfuse:
-  salt: "langfuse-demo-salt"
-
+  salt:
+    value: "langfuse-demo-salt"
+  additionalEnv:
+    - name: CLICKHOUSE_CLUSTER_ENABLED
+      value: "false"
 postgresql:
   deploy: false
+  host: postgres-postgresql.langfuse.svc.cluster.local
+  port: 5432
+  auth:
+    username: langfuse
+    password: "[Credentials]"
+    database: langfuse
+
 
 clickhouse:
   deploy: false
+  host: clickhouse.langfuse.svc.cluster.local
+  httpPort: 8123
+  nativePort: 9000
+  auth:
+    username: default
+    password: "[Credentials]"
 
-environment:
-  DATABASE_URL: postgresql://langfuse:langfuse123@postgres-postgresql.langfuse.svc.cluster.local:5432/langfuse
 
-  CLICKHOUSE_URL: http://clickhouse.langfuse.svc.cluster.local:8123
-
-  NEXTAUTH_SECRET: langfuse-secret-key
-
-  LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "true"
+s3:
+  deploy: false
