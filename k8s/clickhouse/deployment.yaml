@@ -19,6 +19,12 @@ spec:
         ports:
         - containerPort: 8123
         - containerPort: 9000
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/clickhouse
+        - name: users-config
+          mountPath: /etc/clickhouse-server/users.d/default-password.xml
+          subPath: default-password.xml
         resources:
           requests:
             memory: "512Mi"
@@ -26,10 +32,10 @@ spec:
           limits:
             memory: "2Gi"
             cpu: "1000m"
-        volumeMounts:
-        - name: clickhouse-data
-          mountPath: /var/lib/clickhouse
       volumes:
-      - name: clickhouse-data
+      - name: users-config
+        configMap:
+          name: clickhouse-users
+      - name: data
         persistentVolumeClaim:
           claimName: clickhouse-pvc
