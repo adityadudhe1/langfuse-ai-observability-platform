@@ -1,7 +1,7 @@
-helm repo add clickhouse https://charts.clickhouse.com/
+helm repo add bitnami https://charts.bitnami.com/bitnami
 
 helm repo update
 
-helm install clickhouse clickhouse/clickhouse  --namespace langfuse
+helm install clickhouse bitnami/clickhouse --namespace langfuse
 
 kubectl get pods -n langfuse
