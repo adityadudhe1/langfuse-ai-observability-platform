@@ -24,3 +24,9 @@ data:
       fallbacks:
         - qwen:
             - gpt-4.1-nano
+
+    litellm_settings:
+      success_callback:
+        - langfuse
+      failure_callback:
+        - langfuse
