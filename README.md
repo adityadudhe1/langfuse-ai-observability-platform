@@ -254,7 +254,7 @@ langfuse-ai-observability-platform
 │
 ├── terraform/
 ├── k8s/
-│   ├── namespace.yaml
+│   ├── vllm/
 │   ├── langfuse/
 │   ├── litellm/
 │   ├── postgres/
@@ -263,7 +263,7 @@ langfuse-ai-observability-platform
 ├── tests/
 │   ├── azure-openai-test.sh
 │   ├── qwen-test.sh
-│   └── trace-validation.sh
+│   └── fallback-test.sh
 │
 └── README.md
 ```
